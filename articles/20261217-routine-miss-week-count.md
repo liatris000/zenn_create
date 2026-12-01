@@ -167,7 +167,7 @@ NG: 2026-11-30 の週は Day1 で止まっている(期待 Day2)
 
 ちょうど Day 2 のルーティンが動いている最中で、PR のタイトルがまだ Day 1 のままだったためだ。ルーティンは 09 時台に動くので、確認は月〜水の 12:00 JST に置く。
 
-<!-- ARTIFACT_LINKS -->
+@[github](https://github.com/liatris000/liatris-20261217-routine-miss-week-count)
 
 成果物リポジトリの README に、GitHub Actions の schedule で毎日回す例を載せた(この例自体はまだ動かしていない)。PR 一覧は今のタイトルと状態しか持たないので、過去の時刻を渡しても当時の判定は再現できない点も書いてある。
 
