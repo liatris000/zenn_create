@@ -187,7 +187,7 @@ git merge-base --is-ancestor "$LAST_PUSHED_SHA" "origin/$BRANCH" && echo continu
 
 このリポジトリの Day 2 は、今は「タイトル(1件のみ)」で探している。07 の止まりすぎは、成果物を公開する前にタイトルを変える順序で避けてきた。一方で、03・05・06 の取り違えには手当てが無い。次に直すのは、前の回に PR 番号と最後の push の SHA を書き残させるところだ。
 
-<!-- ARTIFACT_LINKS -->
+@[github](https://github.com/liatris000/liatris-20261224-agent-target-mixup)
 
 フィクスチャは 1 状況 1 ファイルなので、自分の運用で起きた状況を足して表を出し直せる。
 
