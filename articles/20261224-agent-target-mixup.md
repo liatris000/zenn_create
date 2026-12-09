@@ -4,8 +4,9 @@ emoji: "🔑"
 type: "tech"
 topics: ["claudecode", "github", "ai", "automation", "git"]
 pattern: "comparison"
-published: false
+published: true
 published_at: "2026-12-24 07:00"
+cover_image: https://raw.githubusercontent.com/liatris000/zenn_create/main/images/20261224-agent-target-mixup_thumbnail.png
 ---
 
 :::message
@@ -176,7 +177,7 @@ git merge-base --is-ancestor "$LAST_PUSHED_SHA" "origin/$BRANCH" && echo continu
 
 ## どの鍵を選ぶか
 
-表から、主の鍵は「PR番号+SHAが履歴にある」にする。8 状況で取り違えが 0 件で、止まりすぎは 08 の 1 件だけだった。
+表を見て、主に使う鍵は「PR番号+SHAが履歴にある」にする。8 状況で取り違えが 0 件で、止まりすぎは 08 の 1 件だけだった。
 
 08 は、前の回が PR 番号を書き残す前に落ちた状況だ。ここでタイトル検索に切り替えて続けると、03・06 の取り違えを呼び戻す。だから番号が無いときは続けず、タイトル(1件のみ)とブランチ名の結果を候補として添えて止まる。人に送る文面は、リゾルバの理由の文字列をそのまま使う。
 
