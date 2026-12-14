@@ -21,11 +21,11 @@
   "author": "liatris",
   "license": "ISC",
   "dependencies": {
-    "zenn-cli": "^0.5.17"
+    "zenn-cli": "^0.5.18"
   },
   "devDependencies": {
     "cheerio": "^1.2.0",
     "puppeteer": "^25.19.0",
-    "zenn-markdown-html": "^0.5.17"
+    "zenn-markdown-html": "^0.5.18"
   }
 }
