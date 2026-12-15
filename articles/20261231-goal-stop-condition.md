@@ -171,7 +171,7 @@ mutation 条件は、仕様を渡さない設定でも 3 回とも 31/32 だっ�
 
 ## スクリプトと結果
 
-<!-- ARTIFACT_LINKS -->
+@[github](https://github.com/liatris000/liatris-20261231-goal-stop-condition)
 
 条件の文言、`mutate.py`、33 回分の CSV と、各回でエージェントが書いたテストを置いている。
 
