@@ -100,7 +100,7 @@ def replay(steps: list[int | None], window: int, after: int) -> tuple[int, list[
 
 全体は成果物リポジトリに置いた。Python の標準ライブラリだけで動き、ログの中身は表示しない。
 
-<!-- ARTIFACT_LINKS -->
+@[github](https://github.com/liatris000/liatris-20261225-autocompact-window-measure)
 
 ```bash
 git clone https://github.com/liatris000/liatris-20261225-autocompact-window-measure.git
