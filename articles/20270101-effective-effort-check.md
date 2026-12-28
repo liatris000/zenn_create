@@ -1,5 +1,5 @@
 ---
-title: "Claude Codeのeffort、設定と実際の値を照合する"
+title: "Claude Codeのeffort、設定と実際の値を照合"
 emoji: "🎚️"
 type: "tech"
 topics: ["claudecode", "claude", "ai", "python"]
