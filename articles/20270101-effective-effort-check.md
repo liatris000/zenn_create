@@ -53,7 +53,7 @@ subagent の行は `isSidechain` が `true` になり、別のファイルに書
 
 集計するスクリプトを成果物リポジトリに置いた。Python の標準ライブラリだけで動き、ログは読むだけで書き換えない。
 
-<!-- ARTIFACT_LINKS -->
+@[github](https://github.com/liatris000/liatris-20270101-effective-effort-check)
 
 ```bash
 git clone https://github.com/liatris000/liatris-20270101-effective-effort-check.git
