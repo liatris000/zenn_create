@@ -6,6 +6,7 @@ topics: ["claudecode", "claude", "ai", "python"]
 pattern: "comparison"
 published: false
 published_at: "2027-01-01 07:00"
+cover_image: https://raw.githubusercontent.com/liatris000/zenn_create/main/images/20270101-effective-effort-check_thumbnail.png
 ---
 
 :::message
@@ -20,7 +21,7 @@ published_at: "2027-01-01 07:00"
 
 ユーザー設定の `settings.json` に `"effortLevel": "high"` と書いて Claude Code を走らせた。ログに残った effort は medium だった。エラーも警告も出ず、終了コードは 0 だった。
 
-2.1.354 で既定のモデルが Opus 5.6 と Sonnet 5.6 になり、effort は medium から始まる。[変更履歴](https://code.claude.com/docs/en/changelog)によると、Opus 5.5 や Sonnet 5.5 で保存した段は引き継がれない。
+2.1.354 では、多くのプランと提供元で既定のモデルが Opus 5.6 と Sonnet 5.6 になった。この 2 つの effort は medium から始まる。[変更履歴](https://code.claude.com/docs/en/changelog)によると、Opus 5.5 や Sonnet 5.5 で保存した段は引き継がれない。
 
 effort を書ける場所はいくつもあり、効かない場所に書いても気づきにくい。そこで、場所ごとに 1 回ずつ走らせて、書いた値とログの値を照合した。
 
@@ -148,7 +149,7 @@ subagent は、本体と別の値になることがある。
 | 1 回だけの実行 | `--effort` | 設定ファイルより優先される |
 | subagent | 定義の `effort` | モデルを変えると本体の指定が届かない |
 
-環境変数は常用しないことにした。skill や subagent に書いた段まで上書きするので、軽い作業を low に分けておいても全部 high になる。
+環境変数は常用しないことにした。skill や subagent に書いた段まで上書きするので、環境変数を high にすると、軽い作業を low に分けておいても全部 high になる。
 
 確かめたのは `-p` での実行だけだ。対話の `/effort` での保存は公式ドキュメントの記述に従っていて、自分では照合していない。ログの値が API に送られた値と同じかどうかも、通信の中身までは見ていない。
 
