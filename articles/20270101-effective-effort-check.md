@@ -4,7 +4,7 @@ emoji: "🎚️"
 type: "tech"
 topics: ["claudecode", "claude", "ai", "python"]
 pattern: "comparison"
-published: false
+published: true
 published_at: "2027-01-01 07:00"
 cover_image: https://raw.githubusercontent.com/liatris000/zenn_create/main/images/20270101-effective-effort-check_thumbnail.png
 ---
@@ -50,7 +50,7 @@ flowchart LR
 }
 ```
 
-subagent の行は `isSidechain` が `true` になり、別のファイルに書かれる。1 回の応答は複数の行に分かれるので、数えるときは `message.id` で重複を除く。
+subagent の行は `isSidechain` が true になり、別のファイルに書かれる。1 回の応答は複数の行に分かれるので、数えるときは `message.id` で重複を除く。
 
 集計するスクリプトを成果物リポジトリに置いた。Python の標準ライブラリだけで動き、ログは読むだけで書き換えない。
 
@@ -68,7 +68,7 @@ python3 audit.py --days 7 --expect high
 
 照合では、手元の設定が混ざらないようにする必要がある。検証を始めた時点で、シェルには `CLAUDE_EFFORT=medium` が入っていた。Claude Code が Bash の子プロセスに自動で渡す変数だ。
 
-そこで、ケースごとに空の設定ディレクトリとプロジェクトを作り、effort に関わる環境変数を外してから起動した。核になる部分だけを載せる。
+そこで、ケースごとに空の設定ディレクトリとプロジェクトを作り、effort に関わる環境変数を外してから起動した。主な部分だけを載せる。
 
 ```python:probe.py（抜粋）
 def run(case: Case, timeout: int) -> str:
@@ -110,11 +110,11 @@ def run(case: Case, timeout: int) -> str:
 
 同じキーに low と書いて Opus 4.8 で走らせると、ログも low になった。前のモデルで効いていた設定が、モデルの更新で効かなくなることがある。
 
-2 行目は、モデルごとに保存する仕組みによる。5.5 の欄に書いた値は 5.6 には使われない。
+2 行目が効かなかったのは、段がモデルごとに保存されるからだ。5.5 の欄に書いた値は 5.6 には使われない。
 
 もう 1 つ、プロジェクト設定に `max` と書いた場合も medium で走った。このキーが受け付けるのは `xhigh` までで、このときも警告は出なかった。
 
-## 複数の場所に書くと、どれが勝つか
+## 複数の場所に書いたときの優先順位
 
 Opus 5.6 で、2 か所に違う値を書いて走らせた。
 
@@ -136,7 +136,7 @@ subagent は、本体と別の値になることがある。
 | `--effort high` | `model: sonnet` だけ | high | **medium** |
 | `CLAUDE_CODE_EFFORT_LEVEL=high` | `effort: low` | high | high |
 
-3 行目は見落としやすい。本体を high で起動しても、別のモデルを使う subagent には届かず、そのモデルの既定で走る。
+3 行目は見落としやすい。本体を high で起動しても、別のモデルを使う subagent にはその指定が使われず、subagent はそのモデルの既定で走る。
 
 ## どこに書くと決めたか
 
@@ -147,7 +147,7 @@ subagent は、本体と別の値になることがある。
 | 対話 | `/effort` で保存 | モデルごとに残る。新しいモデルに移ったら選び直す |
 | 定期実行 | プロジェクトの `.claude/settings.json` | 5.6 の両モデルで効き、モデル名を書かなくてよい |
 | 1 回だけの実行 | `--effort` | 設定ファイルより優先される |
-| subagent | 定義の `effort` | モデルを変えると本体の指定が届かない |
+| subagent | 定義の `effort` | モデルを変えると本体の指定が使われない |
 
 環境変数は常用しないことにした。skill や subagent に書いた段まで上書きするので、環境変数を high にすると、軽い作業を low に分けておいても全部 high になる。
 
